@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرسى السمك | مطعم الأسماك المقلية وفواكه البحر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a2540;      /* أزرق بحري غامق */
+            --secondary: #e09f3e;    /* ذهبي مقرمش */
+            --accent: #0077b6;       /* أزرق المحيط */
+            --light: #f8f9fa;
+            --dark: #1d2d44;
+            --success: #2a9d8f;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .cart-btn {
+            background-color: var(--secondary);
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 37, 64, 0.78), rgba(10, 37, 64, 0.85)), 
+                        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: #e0e1dd;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #f4b860;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+            background-color: var(--white);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .feature-box {
+            padding: 15px;
+        }
+
+        .feature-box span {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 35px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .cat-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu-price {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .menu-desc {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: var(--primary);
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .cart-items {
+            margin: 20px 0;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            background: var(--light);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .qty-controls button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-summary {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .total-row {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary);
+            border-top: 2px solid #dee2e6;
+            padding-top: 10px;
+        }
+
+        .checkout-form input, .checkout-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .submit-order {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--success);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-order:hover {
+            background-color: #21867a;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: #adb5bd;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🐟 مرسى السمك</div>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#menu">المينو</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="openCart()">
+            🛒 السلة (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <h1>أطيب الأسماك المقلية وفواكه البحر</h1>
+        <p>سمك طري يومياً من المرسى، مقلي بزيت نقي وتتبيلة مغربية أصيلة. أثمنة في متناول الجميع وتوصيل سريع حتى لباب دارك!</p>
+        <div class="hero-btns">
+            <a href="#menu" class="btn-primary">شاهد المينو واطلب الآن</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature-box">
+            <span>🌊</span>
+            <h3>سمك طري يومياً</h3>
+            <p>كنختارو أجود أنواع الحوت مباشرة من المرسى كل صباح.</p>
+        </div>
+        <div class="feature-box">
+            <span>💰</span>
+            <h3>أثمنة مغربية مناسبة</h3>
+            <p>جودة عالية وأثمنة معقولة في متناول الجميع.</p>
+        </div>
+        <div class="feature-box">
+            <span>🛵</span>
+            <h3>توصيل سريع (Livraison)</h3>
+            <p>توصيل سخون حتى للدار، ومجاني ابتداءً من 100 درهم!</p>
+        </div>
+        <div class="feature-box">
+            <span>✨</span>
+            <h3>نظافة وجودة</h3>
+            <p>قلي بزيت نقي ومعايير صحية عالية.</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">قائمة الطعام (المينو)</h2>
+        <p class="section-subtitle">اختر أطباقك المفضلة وأضفها للسلة</p>
+
+        <div class="categories">
+            <button class="cat-btn active" onclick="filterMenu('all', this)">الكل</button>
+            <button class="cat-btn" onclick="filterMenu('friture', this)">أطباق مقلية</button>
+            <button class="cat-btn" onclick="filterMenu('seafood', this)">فواكه البحر</button>
+            <button class="cat-btn" onclick="filterMenu('sandwich', this)">سندويتشات</button>
+            <button class="cat-btn" onclick="filterMenu('sides', this)">سلطات ومشروبات</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <!-- Items will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart & Checkout Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCart()">&times;</span>
+            <h2 style="color: var(--primary);">🛒 سلة الطلبات</h2>
+            
+            <div class="cart-items" id="cart-items-container">
+                <p style="text-align:center; color:#6c757d;">السلة فارغة حالياً.</p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>المجموع الفرعي:</span>
+                    <span id="subtotal">0 درهم</span>
+                </div>
+                <div class="summary-row">
+                    <span>التوصيل (Livraison):</span>
+                    <span id="delivery-fee">0 درهم</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>المجموع الكلي:</span>
+                    <span id="total-price">0 درهم</span>
+                </div>
+            </div>
+
+            <form class="checkout-form" onsubmit="submitOrder(event)">
+                <h3 style="margin-bottom: 10px; color: var(--primary);">معلومات التوصيل</h3>
+                <input type="text" id="cust-name" placeholder="الاسم الكامل" required>
+                <input type="tel" id="cust-phone" placeholder="رقم الهاتف (مثلا: 0600000000)" required>
+                <input type="text" id="cust-address" placeholder="العنوان / الحي" required>
+                <select id="delivery-type" onchange="updateCartUI()">
+                    <option value="delivery">توصيل للمنزل (15 درهم - مجاني فوق 100 درهم)</option>
+                    <option value="pickup">الاستلام من المطعم (0 درهم)</option>
+                </select>
+                <button type="submit" class="submit-order">تأكيد الطلب (الدفع عند الاستلام)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>🐟 مطعم مرسى السمك</h3>
+        <p>مفتوح يومياً من 11:30 صباحاً إلى 11:30 ليلاً</p>
+        <p>العنوان: شارع محمد السادس، الدار البيضاء | الهاتف: 0522-000000</p>
+        <p style="margin-top: 20px; font-size: 0.85rem;">© 2026 مرسى السمك - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        const menuData = [
+            { id: 1, name: "فريتور ميكست (شخص واحد)", price: 45, category: "friture", desc: "تشكيلة مقلية: ميرنا، كلامار، كروفيت، صول + فريت وصلصة.", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "فريتور رويال (لشخصين)", price: 90, category: "friture", desc: "طبق عائلي كبير من أجود الأسماك وفواكه البحر المقلية مع مقبلات.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "سمك الميرنا مقلي (Merlan)", price: 40, category: "friture", desc: "ميرنا طرية مقرمشة بتتبيلة مغربية مع بطاطس مقلية.", img: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "كلامار مقلي (Calamars)", price: 50, category: "seafood", desc: "حلقات كلامار طرية ومقرمشة مع صلصة التارتار والحامض.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "كروفيت باني (Crevettes)", price: 55, category: "seafood", desc: "قمرون مقلي مقرمش مع تتبيلة خاصة وبطاطس.", img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "سمك الصول (Sole)", price: 60, category: "friture", desc: "سمك صول طري مقلي بالزبدة والليمون.", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "سندويتش كلامار", price: 25, category: "sandwich", desc: "خبز طري مع كلامار مقلي، خس، طماطم وصلصة خاصة.", img: "https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "سندويتش كروفيت", price: 30, category: "sandwich", desc: "قمرون مقلي مع خضار طرية وصلصة منزلية.", img: "https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, name: "سلطة مغربية + زعلوك", price: 15, category: "sides", desc: "سلطة طماطم وبصل طرية مع طبق زعلوك مغربي أصيل.", img: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "عصير الحامض بالنعناع", price: 12, category: "sides", desc: "عصير طبيعي بارد ومنعش.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        let cart = [];
+
+        function renderMenu(filter = 'all') {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            const filtered = filter === 'all' ? menuData : menuData.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                container.innerHTML += `
+                    <div class="menu-card">
+                        <img src="${item.img}" alt="${item.name}" class="menu-img">
+                        <div class="menu-info">
+                            <div class="menu-header">
+                                <span class="menu-title">${item.name}</span>
+                                <span class="menu-price">${item.price} درهم</span>
+                            </div>
+                            <p class="menu-desc">${item.desc}</p>
+                            <button class="add-btn" onclick="addToCart(${item.id})">+ أضف للسلة</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterMenu(category, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(category);
+        }
+
+        function addToCart(id) {
+            const item = menuData.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#6c757d;">السلة فارغة حالياً.</p>';
+            } else {
+                container.innerHTML = '';
+                cart.forEach(item => {
+                    container.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${item.name}</strong><br>
+                                <small>${item.price} درهم × ${item.qty}</small>
+                            </div>
+                            <div class="qty-controls">
+                                <button onclick="changeQty(${item.id}, -1)">-</button>
+                                <span style="margin: 0 8px;">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryType = document.getElementById('delivery-type').value;
+            let deliveryFee = 0;
+
+            if (cart.length > 0 && deliveryType === 'delivery') {
+                deliveryFee = subtotal >= 100 ? 0 : 15;
+            }
+
+            document.getElementById('subtotal').innerText = subtotal + ' درهم';
+            document.getElementById('delivery-fee').innerText = deliveryFee === 0 && subtotal >= 100 && deliveryType === 'delivery' ? 'مجاني!' : deliveryFee + ' درهم';
+            document.getElementById('total-price').innerText = (subtotal + deliveryFee) + ' درهم';
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').style.display = 'flex';
+            updateCartUI();
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                alert('عافاك ضيف شي طبق للسلة قبل ما تأكد الطلب!');
+                return;
+            }
+            const name = document.getElementById('cust-name').value;
+            const total = document.getElementById('total-price').innerText;
+            alert(`شكراً لك السي/الآنسة ${name}!\nتم استلام طلبك بنجاح (${total}).\nغادي نتصلو بيك فالحين لتأكيد التوصيل.`);
+            cart = [];
+            updateCartUI();
+            closeCart();
+            e.target.reset();
+        }
+
+        // Initialize
+        renderMenu();
+    </script>
+</body>
+</html>
